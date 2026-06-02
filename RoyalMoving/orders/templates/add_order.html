@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% block title %}Сообщение{% endblock title %}
+{% block content %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <h1>Оформление заказа</h1>
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+    <div class="welcome-card">
+        <form method="post">
+            {% csrf_token %}
+            <table>
+                <tr>
+                    <td>{{ form.Address1.label_tag }}</td>
+                    <td>{{ form.Address1 }}</td>
+                    <td><input type="text" id="point_a" name="Address1_coordinates" {% if form.Address1_coordinates.value != "None,None" %}value="{{ form.Address1_coordinates.value }}"{% endif %} readonly></td>
+                    
+                </tr>
+                <tr>
+                    <td>{{ form.Address2.label_tag }}</td>
+                    <td>{{ form.Address2 }}</td>
+                    <td><input type="text" id="point_b" name="Address2_coordinates" {% if form.Address2_coordinates.value != "None,None" %}value="{{ form.Address2_coordinates.value }}"{% endif %} readonly></td>
+                </tr>
+                <tr>
+                    <td>{{ form.MoveSize.label_tag }}</td>
+                    <td>{{ form.MoveSize }}</td>
+                </tr>
+                <tr>
+                    <td>{{ form.YourName.label_tag }}</td>
+                    <td>{{ form.YourName }}</td>
+                </tr>
+                <tr>
+                    <td>{{ form.YourEmail.label_tag }}</td>
+                    <td>{{ form.YourEmail }}</td>
+                </tr>
+                <tr>
+                    <td>{{ form.PhoneNumber.label_tag }}</td>
+                    <td>{{ form.PhoneNumber }}</td>
+                </tr>
+                <tr>
+                    <td>{{ form.driver.label_tag }}</td>
+                    <td>{{ form.driver }}</td>
+                </tr>
+                <tr>
+                    <td>{{ form.vehicle.label_tag }}</td>
+                    <td>{{ form.vehicle }}</td>
+                </tr>
+                <tr>
+                    <td>{{ form.ChooseData.label_tag }}</td>
+                    <td>{{ form.ChooseData }}</td>
+                </tr>
+                <tr>
+                    <td>{{ form.status.label_tag }}</td>
+                    <td>{{ form.status }}</td>
+                </tr>
+            </table>
+
+            <div id="mapModal" style="display:none;">
+                <div id="map" style="height: 400px;"></div>
+                <button onclick="closeMap()">Ок</button>
+            </div>
+            <input type="submit" value="Сохранить">
+        </form>
+    </div>
+
+<script>
+let map, marker;
+let activeInput = null;  // какое поле сейчас редактируем
+
+// обработчики для двух полей
+document.getElementById('id_Address1').addEventListener('click', function () {
+    openMap(document.getElementById('point_a'));
+});
+
+document.getElementById('id_Address2').addEventListener('click', function () {
+    openMap(document.getElementById('point_b'));
+});
+
+function openMap(input) {
+    activeInput = input;
+    document.getElementById('mapModal').style.display = 'block';
+
+    if (!map) {
+        map = L.map('map').setView([54.98639, 82.90723], 11);
+        let markers = {
+            point_a: null,
+            point_b: null
+        };
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap'
+        }).addTo(map);
+        //document.querySelector('.leaflet-control-container').remove();
+        
+        if ('{{ form.Address1_coordinates.value }}' == 'None,None')  {
+            coord1 = null
+        } else {
+            coord1 = [{{ form.Address1_coordinates.value }}]
+        }
+        if ('{{ form.Address2_coordinates.value }}' == 'None,None')  {
+            coord2 = null
+        } else {
+            coord2 = [{{ form.Address2_coordinates.value }}]
+        }
+        if (coord1) {
+            markers.point_a = L.marker(coord1)
+                .addTo(map)
+                .bindPopup("{{ form.Address1.value }}");
+        }
+        if (coord2) {
+            markers.point_b = L.marker(coord2)
+                .addTo(map)
+                .bindPopup("{{ form.Address2.value }}");
+        }
+                
+        map.on('click', function(e) {
+            let lat = e.latlng.lat.toFixed(6);
+            let lng = e.latlng.lng.toFixed(6);
+            let key = activeInput.id; // point_a или point_b
+
+            // удалить старый маркер именно этого поля
+            if (markers[key]) {
+                map.removeLayer(markers[key]);
+            }
+            // текст popup
+            let text = (key === 'point_a')
+                ? document.getElementById('id_Address1').value
+                : document.getElementById('id_Address2').value;
+
+            // создать новый маркер
+            markers[key] = L.marker([lat, lng])
+                .addTo(map)
+                .bindPopup(text)
+                .openPopup();
+
+            // 👇 записываем в активное поле
+            activeInput.value = lat + ',' + lng;
+        });
+    }
+
+    setTimeout(() => map.invalidateSize(), 100);
+}
+
+function closeMap() {
+    document.getElementById('mapModal').style.display = 'none';
+}
+</script>
+{% endblock content %}
+

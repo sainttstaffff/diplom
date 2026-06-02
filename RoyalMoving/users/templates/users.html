@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Сотрудники{% endblock title %}
+{% block content %}
+    <h1>Сотрудники</h1>
+
+    {% for user in users %}
+        <a class="mes_link" href="{% url 'users:user_info' user.id %}">
+            <div class="message-card">
+                <h2>{{ user.surname }} {{ user.name }}{% if user.patr %} {{ user.patr }}{% endif %}</h2>
+                <p><strong>Роль:</strong> {{ user.get_role_display }}</p>
+                <p><strong>Дата рождения:</strong> {{ user.date_of_birth|default:'—' }}</p>
+                <p><strong>Телефон:</strong> {{ user.phone|default:'—' }}</p>
+                <p><strong>ИНН:</strong> {{ user.inn|default:'—' }}</p>
+                <p><strong>Паспорт:</strong>
+                    {% if user.passport_series or user.passport_number %}
+                        {{ user.passport_series|default:'' }} {{ user.passport_number|default:'' }}
+                    {% else %}
+                        —
+                    {% endif %}
+                </p>
+                <p><strong>Дата приёма:</strong> {{ user.hire_date|default:'—' }}</p>
+                <p><strong>Дата увольнения:</strong> {{ user.termination_date|default:'—' }}</p>
+                <div class="mes_img">
+                    {% if user.photo %}
+                        <img src="{{ user.photo.url }}" alt="фото">
+                    {% else %}
+                        <img src="/media/photos/default.jpg" alt="фото">
+                    {% endif %}
+                </div>
+            </div>
+        </a>
+    {% empty %}
+        <p>Пользователей не найдено.</p>
+    {% endfor %}
+    <a href="/users/add_user">Добавить сотрудника</a>
+{% endblock content %}
+

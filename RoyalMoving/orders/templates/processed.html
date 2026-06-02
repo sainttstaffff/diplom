@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}В обработке{% endblock title %}
+{% block content %}
+    <h1>Заказы в обработке</h1>
+    {% for order in orders %}
+        <div class="message-card">
+            <p>{{order.Address1}}</p>
+        </div>
+    {% endfor %}
+{% endblock content %}
+

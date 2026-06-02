@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Оповещения{% endblock title %}
+{% block content %}
+    <h1>Оповещения</h1>
+
+    {% for mes in messages %}
+        <a class="mes_link" href="/messages/info/{{ mes.id }}">
+            <div class="message-card">
+                <div class="mes_text">
+                    <h2>Новая заявка</h2>
+                    <h3><span>Откуда:</span> <span class="value">{{ mes.Address1 }}</span></h3>
+                    <h3><span>Куда:</span> <span class="value">{{ mes.Address2 }}</span></h3>
+                    <h3><span>Дата:</span> <span class="value">{{ mes.ChooseData }}</span></h3>
+                    <h3><span>Имя:</span> <span class="value">{{ mes.YourName }}</span></h3>
+                    <h3><span>Телефон:</span> <span class="value">{{ mes.PhoneNumber }}</span></h3>
+                </div>
+                <div class="mes_img">
+                    <img src="/media/{{ mes.map }}" alt="">
+                </div>
+            </div>
+        </a>
+    {% endfor %}
+{% endblock content %}
+

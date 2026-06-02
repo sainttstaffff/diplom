@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Карта{% endblock title %}
+{% block content %}
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <h1>Карта</h1>
+    <div id="map" style="width: 100%; height: 800px;"></div>
+
+    <script>
+        var map = L.map('map').setView([54.986396, 82.90725], 12); 
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+        document.querySelector('.leaflet-control-container').remove();
+        // база
+        L.marker([54.986396, 82.90725])
+            .addTo(map)
+            .bindPopup("Головной офис")
+            .openPopup();
+        {% load l10n %}
+        {% localize off %}
+        // водители
+        {% for driver in drivers %}
+            L.marker([{{ driver.lat }}, {{ driver.lng }}])
+                .addTo(map)
+                .bindPopup("{{ driver.user }}")
+                .openPopup();
+        {% endfor %}
+        {% endlocalize %}
+    </script>
+{% endblock content %}
+
+
+

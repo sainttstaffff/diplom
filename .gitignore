@@ -1,0 +1,29 @@
+# Python байт-код и кэш
+__pycache__/
+*.py[cod]
+*.so
+
+# Виртуальное окружение (очень важно!)
+venv/
+.venv/
+env/
+ENV/
+
+# Файлы с секретами и переменными окружения
+.env
+.env.local
+
+# IDE (если пользуешься PyCharm, VSCode и т.д.)
+.vscode/
+.idea/
+*.swp
+
+# Файлы тестов и покрытия
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Дистрибутивы и сборка
+dist/
+build/
+*.egg-info/

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Добавление транспортного средства{% endblock title %}
+{% block content %}
+    <h1>Добавить транспортное средство</h1>
+    {% if errors %}
+        <div id="errors">
+            {{errors}}
+        </div>
+    {% endif %}
+   <form method="post">
+        {% csrf_token %}
+        {{ form.as_p  }}
+        <input type="submit" value="Добавить">
+   </form>
+
+
+    <script>
+        const roleField = document.getElementById('role');
+        const driverFields = document.getElementById('driver-fields');
+        const loaderFields = document.getElementById('loader-fields');
+
+        function toggleFields() {
+            const role = roleField.value;
+
+            driverFields.style.display = 'none';
+            loaderFields.style.display = 'none';
+            document.getElementById('license_number').disabled = true
+            document.getElementById('license_issue_date').disabled = true
+            document.getElementById('license_expiry_date').disabled = true
+            document.getElementById('work_start_date').disabled = true
+            if (role === 'driver') {
+                driverFields.style.display = 'block';
+                document.getElementById('license_number').disabled = false
+                document.getElementById('license_issue_date').disabled = false
+                document.getElementById('license_expiry_date').disabled = false
+                document.getElementById('work_start_date').disabled = false
+            } else if (role === 'loader') {
+                loaderFields.style.display = 'block';
+            }
+        }
+
+        roleField.addEventListener('change', toggleFields);
+
+        // при загрузке страницы
+        toggleFields();
+    </script>
+{% endblock content %}
+

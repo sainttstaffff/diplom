@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% block title %}
+    {% if action == 'add' %}
+        Добавить сотрудника
+    {% else %}
+        Редактировать сотрудника
+    {% endif %}
+{% endblock title %}
+{% block content %}
+    <h1>
+        {% if action == 'add' %}
+            Добавить сотрудника
+        {% else %}
+            Редактировать сотрудника
+        {% endif %}
+    </h1>
+    {% if errors %}
+        <div id="errors">
+            {{errors}}
+        </div>
+    {% endif %}
+   <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <h3>Общие данные</h3>
+        <div id="user_fields" class="create-user-fields-div">
+            {% if user.photo %}
+                <img src="{{user.photo.url}}" alt="Фото сотрудника" style="max-width: 200px; max-height: 200px;"><br>
+            {% else %}
+                <img src="/media/photos/default.jpg" alt="Фото сотрудника" style="max-width: 200px; max-height: 200px;"><br>
+            {% endif %}
+            <label for="username">Логин</label>
+            <input type="text" id="username" name="username" value="{{user.username}}" required><br>
+            <label for="password">Пароль</label>
+            <input type="password" id="password" name="password" required><br>
+            <label for="surname">Фамилия</label>
+            <input type="text" id="surname" name="surname" value="{{user.surname}}" required><br>
+            <label for="name">Имя</label>
+            <input type="text" id="name" name="name" value="{{user.name}}" required><br>
+            <label for="patr">Отчество</label>
+            <input type="text" id="patr" name="patr" value="{{user.patr}}"><br>
+            <label for="date_of_birth">Дата рождения</label>
+            <input type="date" id="date_of_birth" name="date_of_birth" value="{{user.date_of_birth|date:"Y-m-d"}}" required><br>
+            <label for="passport_series">Серия паспорта</label>
+            <input type="number" id="passport_series" name="passport_series" minlength="4" maxlength="4" value="{{user.passport_series}}" required><br>
+            <label for="passport_number">Номер паспорта</label>
+            <input type="number" id="passport_number" name="passport_number" minlength="6" maxlength="6" value="{{user.passport_number}}" required><br>
+            <label for="passport_issue_date">Дата выдачи</label>
+            <input type="date" id="passport_issue_date" name="passport_issue_date" value="{{user.passport_issue_date|date:"Y-m-d"}}" required><br>
+            <label for="passport_issued_by">Кем выдан</label>
+            <input type="text" id="passport_issued_by" name="passport_issued_by" value="{{user.passport_issued_by}}" required><br>
+            <label for="inn">ИНН</label>
+            <input type="text" id="inn" name="inn" value="{{user.inn}}" required><br>
+            <label for="phone">Телефон</label>
+            <input type="tel" id="phone" name="phone" value="{{user.phone}}" required><br>
+            <label for="photo">Фотография</label>
+            <input type="file" id="photo" name="photo" accept="image/png, image/jpeg" ><br>
+            <label for="hire_date">Дата приема на работу</label>
+            <input type="date" id="hire_date" name="hire_date" value="{{user.hire_date|date:"Y-m-d"}}" required><br>
+            <label for="termination_date">Дата увольнения</label>
+            <input type="date" id="termination_date" name="termination_date" value="{{user.termination_date|date:"Y-m-d"}}" ><br>
+            <label for="role">Роль</label>
+            <select name="role" id="role" required>
+                <option value="admin" {% if user.role == 'admin' %}selected{% endif %}>Администратор</option>
+                <option value="manager" {% if user.role == 'manager' %}selected{% endif %}>Менеджер</option>
+                <option value="driver" {% if user.role == 'driver' %}selected{% endif %}>Водитель</option>
+                <option value="loader" {% if user.role == 'loader' %}selected{% endif %}>Грузчик</option>
+            </select>
+        </div>
+
+        <div id="driver-fields" class="create-user-fields-div" style="display:none;">
+            <h3>Данные водителя</h3>
+            <label for="license_number">Номер водительского удостоверения</label>
+            <input type="text" id="license_number" name="license_number" value="{{driver.license_number}}" required><br>
+            <label for="license_issue_date">Дата выдачи водительского удостоверения</label>
+            <input type="date" id="license_issue_date" name="license_issue_date" value="{{driver.license_issue_date|date:"Y-m-d"}}" required><br>
+            <label for="license_expiry_date">Срок действия водительского удостоверения</label>
+            <input type="date" id="license_expiry_date" name="license_expiry_date" value="{{driver.license_expiry_date|date:"Y-m-d"}}" required><br>
+            <label for="work_start_date">Дата начала работы</label>
+            <input type="date" id="work_start_date" name="work_start_date" value="{{driver.work_start_date|date:"Y-m-d"}}" required><br>
+            <h4>Открытые категории</h4>
+            <div id="license_cats">
+                <input type="checkbox" id="M" name="M" {% if 'M' in categories %}checked{% endif %}><label for="M">M - Мопеды</label><br>
+                <input type="checkbox" id="A" name="A" {% if 'A' in categories %}checked{% endif %}><label for="A">A - Мотоциклы</label><br>
+                <input type="checkbox" id="A1" name="A1" {% if 'A1' in categories %}checked{% endif %}><label for="A1">A1 - Легкие мотоциклы (объем двигателя 50–125 куб. см)</label><br>
+                <input type="checkbox" id="В" name="В" {% if 'В' in categories %}checked{% endif %}><label for="В">В - Легковые автомобили</label><br>
+                <input type="checkbox" id="B1" name="B1" {% if 'B1' in categories %}checked{% endif %}><label for="B1">B1 - Трициклы и квадрициклы</label><br>
+                <input type="checkbox" id="BE" name="BE" {% if 'BE' in categories %}checked{% endif %}><label for="BE">BE - Легковые автомобили с тяжелым прицепом (более 750 кг)</label><br>
+                <input type="checkbox" id="C" name="C" {% if 'C' in categories %}checked{% endif %}><label for="C">C - Грузовые автомобили (масса свыше 3,5 т)</label><br>
+                <input type="checkbox" id="C1" name="C1" {% if 'C1' in categories %}checked{% endif %}><label for="C1">C1 - Легкие грузовики (масса 3,5–7,5 т)</label><br>
+                <input type="checkbox" id="CE" name="CE" {% if 'CE' in categories %}checked{% endif %}><label for="CE">CE - Грузовики с прицепом</label><br>
+                <input type="checkbox" id="D" name="D" {% if 'D' in categories %}checked{% endif %}><label for="D">D - Автобусы (более 8 мест)</label><br>
+                <input type="checkbox" id="D1" name="D1" {% if 'D1' in categories %}checked{% endif %}><label for="D1">D1 - Малые автобусы (8–16 мест)</label><br>
+                <input type="checkbox" id="DE" name="DE" {% if 'DE' in categories %}checked{% endif %}><label for="DE">DE - Автобусы с прицепом</label><br>
+            </div>
+        </div>
+
+        <div id="loader-fields" class="create-user-fields-div" style="display:none;">
+            <h3>Данные грузчика</h3>
+            <label for="max_weight_lift">Максимальный поднимаемый вес</label>
+            <input type="text" id="max_weight_lift" name="max_weight_lift" value="{{loader.max_weight_lift}}">кг.<br>
+            <label for="medical_restrictions">Медицинские ограничения</label>
+            <textarea id="medical_restrictions" name="medical_restrictions">{{loader.medical_restrictions}}</textarea>
+        </div>
+        <input type="submit" value="Сохранить">
+        {% if action == 'edit' %}
+            <button type="button" onclick="if(confirm('Вы уверены, что хотите удалить этого пользователя?')){ window.location.href='{% url 'users:delete_user' user.id %}'; }">Удалить</button>
+        {% endif %}
+        
+   </form>
+
+
+    <script>
+        const roleField = document.getElementById('role');
+        const driverFields = document.getElementById('driver-fields');
+        const loaderFields = document.getElementById('loader-fields');
+
+        function toggleFields() {
+            const role = roleField.value;
+
+            driverFields.style.display = 'none';
+            loaderFields.style.display = 'none';
+            document.getElementById('license_number').disabled = true
+            document.getElementById('license_issue_date').disabled = true
+            document.getElementById('license_expiry_date').disabled = true
+            document.getElementById('work_start_date').disabled = true
+            if (role === 'driver') {
+                driverFields.style.display = 'block';
+                document.getElementById('license_number').disabled = false
+                document.getElementById('license_issue_date').disabled = false
+                document.getElementById('license_expiry_date').disabled = false
+                document.getElementById('work_start_date').disabled = false
+            } else if (role === 'loader') {
+                loaderFields.style.display = 'block';
+            }
+        }
+
+        roleField.addEventListener('change', toggleFields);
+
+        // при загрузке страницы
+        toggleFields();
+    </script>
+{% endblock content %}
+

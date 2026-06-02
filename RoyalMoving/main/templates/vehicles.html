@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Автомобили{% endblock title %}
+{% block content %}
+    <h1>Автомобили</h1>
+
+    {% for v in vehicles %}
+        <a class="mes_link" href="/vehicle/info/{{ v.id }}">
+            <div class="message-card">
+                 <h2>{{ v.brand }}</h2>
+                <h3><span>Модель:</span> <span class="value">{{ v.model }}</span></h3>
+            </div>
+        </a>    
+    {% endfor %}
+    <a href="/add_vehicle/">Добавить автомобиль</a>
+{% endblock content %}
+

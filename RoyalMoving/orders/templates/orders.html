@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}
+    {% if status == 'news' %}
+        Новые заказы
+    {% elif status == 'in_progress' %}
+        Заказы в обработке
+    {% elif status == 'completed' %}
+        Завершенные заказы
+    {% endif %}
+    {% endblock title %}
+{% block content %}
+    <h1>
+        {% if status == 'news' %}
+            Новые заказы
+        {% elif status == 'in_progress' %}
+            Заказы в обработке
+        {% elif status == 'completed' %}
+            Завершенные заказы
+        {% endif %}
+    </h1>
+    {% for order in orders %}
+        <div class="message-card">
+            <div><strong>Адрес отправления:</strong> {{ order.Address1 }}</div>
+            <div><strong>Адрес назначения:</strong> {{ order.Address2 }}</div>
+            <div><strong>Объём переезда:</strong> {{ order.MoveSize }}</div>
+            <div><strong>Дата переезда:</strong> {{ order.ChooseData }}</div>
+            <div><strong>Контактное лицо:</strong> {{ order.YourName }}</div>
+            <div><strong>Email:</strong> {{ order.YourEmail }}</div>
+            <div><strong>Телефон:</strong> {{ order.PhoneNumber }}</div>
+            <div><strong>Водитель:</strong> {{ order.driver }}</div>
+            <div><strong>Автомобиль:</strong> {{ order.vehicle }}</div>
+            <div><strong>Статус:</strong> {{ order.status }}</div>
+            <div class="mes_img">
+                <img src="/media/{{ order.map }}" alt="">
+            </div>
+            <a href="/orders/edit/{{ order.id }}" class="message_btn">
+                <img src="/media/btns/edit.png" alt="Изменить">Изменить
+            </a>
+            <a href="/orders/delete/{{ order.id }}" class="message_btn" onclick="return confirm('Вы уверены?')">
+                <img src="/media/btns/cancel.png" alt="Отменить">Отменить
+            </a>
+
+        </div>
+    {% endfor %}
+{% endblock content %}

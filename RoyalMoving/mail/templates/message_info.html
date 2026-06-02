@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Сообщение{% endblock title %}
+{% block content %}
+    <h1>Сообщение</h1>
+
+    <div class="welcome-card">
+        <div class="mes_text">
+            <h2>Новая заявка</h2>
+            <h3><span>Откуда:</span> <span class="value">{{ message.Address1 }}</span>
+                <span class="value">({{ message.Address1_latitude }}, {{ message.Address1_longitude }})</span>
+            </h3>
+            <h3><span>Куда:</span> <span class="value">{{ message.Address2 }}</span>
+                <span class="value">({{ message.Address2_latitude }}, {{ message.Address2_longitude }})</span>
+            </h3>
+            <h3><span>Дата:</span> <span class="value">{{ message.ChooseData }}</span></h3>
+            <h3><span>Размер:</span> <span class="value">{{ message.MoveSize }}</span></h3>
+            <h3><span>Имя:</span> <span class="value">{{ message.YourName }}</span></h3>
+            <h3><span>Почта:</span> <span class="value">{{ message.YourEmail }}</span></h3>
+            <div class="mes_img" style="margin: 10px 0 0 10px;float: left;">
+                <img src="/media/{{ message.map }}" alt="Map">
+            </div>
+            <a href="tel:{{ message.PhoneNumber }}">
+                <div class="message_btn">
+                    <img src="/media/btns/phone.png" alt="">{{ message.PhoneNumber }}
+                </div>
+            </a>
+            <a href="mailto:{{ message.YourEmail }}">
+                <div class="message_btn">
+                    <img src="/media/btns/mail.png" alt="">{{ message.YourEmail }}
+                </div>
+            </a>
+            <a href="/orders/add/{{message.id}}">
+                <div class="message_btn">
+                    <img src="/media/btns/add.png" alt="">Оформить
+                </div>
+            </a>
+        </div>
+    </div>
+
+{% endblock content %}
+

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Изменение заказа{% endblock title %}
+{% block content %}
+    <h1>Изменение заказа</h1>
+    <form action="/orders/edit/{{ order.id }}" method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Сохранить</button>
+    </form>
+{% endblock content %}

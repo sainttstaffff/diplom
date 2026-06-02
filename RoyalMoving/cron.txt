@@ -1,0 +1,3 @@
+# каждые 2 минуты
+*/2 * * * * /path/to/python /path/to/project/manage.py fetch_mail
+#python manage.py fetch_mail

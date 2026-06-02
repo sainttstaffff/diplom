@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Редактирование автомобиля{% endblock title %}
+{% block content %}
+    <h1>Редактирование автомобиля</h1>
+    {% if errors %}
+        <div class="error">{{ errors }}</div>
+    {% endif %}
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Сохранить</button>
+        <button type="button" onclick="if(confirm('Вы уверены, что хотите удалить этот автомобиль?')){ window.location.href='/vehicle/delete/{{ vehicle.id }}/'; }">Удалить</button>
+    </form>
+{% endblock content %}
